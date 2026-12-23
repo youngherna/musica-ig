@@ -1,0 +1,50 @@
+{
+  "numero": "21.561",
+  "publicada": "2023-04-26",
+  "url": "https://www.bcn.cl/leychile/navegar?idNorma=1191554",
+  "estado": "aprobado",
+  "portada": {
+    "tipo": "cifra",
+    "cifra": "40",
+    "titular": "horas de trabajo a la semana, como máximo",
+    "detalle": "Se llega de a poco. Hoy el tope es 42 y baja a 40 en abril de 2028."
+  },
+  "cambios": {
+    "titulo": "El máximo semanal baja en tres pasos",
+    "filas": [
+      {
+        "texto": "Antes de la ley",
+        "valor": "45"
+      },
+      {
+        "texto": "26 de abril de 2024",
+        "valor": "44"
+      },
+      {
+        "texto": "26 de abril de 2026. Rige hoy",
+        "valor": "42",
+        "destacado": true
+      },
+      {
+        "texto": "26 de abril de 2028",
+        "valor": "40"
+      }
+    ],
+    "pie": "No te pueden bajar el sueldo por esta reducción."
+  },
+  "aplica": {
+    "titulo": "¿Me toca a mí?",
+    "bloques": [
+      {
+        "titulo": "Sí",
+        "texto": "Si tienes contrato por el Código del Trabajo y tu jornada tiene límite de horas."
+      },
+      {
+        "titulo": "No",
+        "texto": "Si eres gerente, administrador o trabajas sin fiscalización superior inmediata."
+      }
+    ],
+    "pie": "Algunos rubros tienen reglas y plazos propios. Si tienes dudas, consulta en la Dirección del Trabajo."
+  },
+  "texto": "¿Cuántas horas puedes trabajar a la semana? Hoy el máximo general es 42, y en abril de 2028 baja a 40.\n\nEs la Ley 21.561, conocida como ley de 40 horas. Se publicó en 2023 y se aplica por etapas: 44 horas en 2024, 42 en 2026 y 40 en 2028.\n\nLa rebaja vale aunque tu contrato diga otra cosa, y no puede significar una baja de sueldo.\n\nPublicada en el Diario Oficial el 26 de abril de 2023.\nTexto oficial: https://www.bcn.cl/leychile/navegar?idNorma=1191554\n\nResumen hecho a partir del texto oficial. No reemplaza la ley ni es asesoría legal.\n\n#Chile #leyes #40horas #trabajo"
+}
