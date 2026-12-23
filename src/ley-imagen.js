@@ -74,12 +74,12 @@ function flecha(ctx, x2, y, color) {
   ctx.stroke();
 }
 
-/** Foto de perfil de la cuenta: círculo azul con un globo de texto. */
+/** Foto de perfil de la cuenta: círculo amarillo con un globo de texto. */
 function marca(ctx, x, y, d, circulo = true) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(d / 1080, d / 1080);
-  if (circulo) { ctx.fillStyle = AZUL; ctx.beginPath(); ctx.arc(540, 540, 540, 0, Math.PI * 2); ctx.fill(); }
+  if (circulo) { ctx.fillStyle = AMARILLO; ctx.beginPath(); ctx.arc(540, 540, 540, 0, Math.PI * 2); ctx.fill(); }
   ctx.fillStyle = BLANCO;
   ctx.beginPath(); ctx.roundRect(200, 225, 680, 500, 72); ctx.fill();
   ctx.beginPath(); ctx.moveTo(325, 700); ctx.lineTo(325, 885); ctx.lineTo(525, 700); ctx.fill();
