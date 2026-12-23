@@ -1,0 +1,62 @@
+name: Publicar ley
+
+on:
+  # Se publica al subir una ley en estado "aprobado".
+  push:
+    branches: [leyes-v0.1]
+    paths: ['leyes/*.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+
+      - name: Preparar
+        id: preparar
+        run: node src/ley.js preparar
+
+      - name: Subir imágenes y estado
+        id: subir
+        if: steps.preparar.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add leyes
+          if [ -d publicaciones ]; then git add publicaciones; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Preparar publicación"
+            git pull --rebase
+            git push
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar
+        id: publicar
+        if: steps.subir.outcome == 'success' && steps.preparar.outputs.hay_post == 'true'
+        run: node src/ley.js publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          URL_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.subir.outputs.sha }}
+
+      - name: Guardar resultado
+        if: always() && (steps.publicar.outcome == 'success' || steps.publicar.outcome == 'failure')
+        run: |
+          git add leyes
+          git commit -m "Actualizar estado de la publicación"
+          git pull --rebase
+          git push
