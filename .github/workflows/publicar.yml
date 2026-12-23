@@ -1,0 +1,87 @@
+name: Publicar en Instagram
+
+on:
+  # Se publica al subir una canción en estado "aprobado".
+  push:
+    branches: [musica]
+    paths: [canciones.json]
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: Qué hacer
+        type: choice
+        default: verificar
+        options: [verificar, vista, publicar-ahora]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+
+      - name: Vista previa
+        if: inputs.modo == 'vista'
+        run: npm run vista
+      - uses: actions/upload-artifact@v6
+        if: inputs.modo == 'vista'
+        with:
+          name: vista-previa
+          path: vista/
+
+      - name: Verificar conexión
+        if: inputs.modo == 'verificar'
+        run: npm run verificar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+
+      - name: Preparar
+        id: preparar
+        if: github.event_name == 'push' || inputs.modo == 'publicar-ahora'
+        run: node src/preparar.js
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+
+      - name: Subir imagen y estado
+        id: subir
+        if: steps.preparar.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A canciones.json
+          if [ -d publicaciones ]; then git add publicaciones; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Preparar publicación"
+            git pull --rebase
+            git push
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar
+        id: publicar
+        if: steps.subir.outcome == 'success' && steps.preparar.outputs.hay_post == 'true'
+        run: node src/publicar.js
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          URL_BASE: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.subir.outputs.sha }}
+
+      - name: Guardar resultado
+        if: always() && (steps.publicar.outcome == 'success' || steps.publicar.outcome == 'failure')
+        run: |
+          git add canciones.json
+          git commit -m "Actualizar estado de la publicación"
+          git pull --rebase
+          git push
