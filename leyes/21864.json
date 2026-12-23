@@ -1,0 +1,50 @@
+{
+  "numero": "21.864",
+  "publicada": "2026-12-19",
+  "url": "https://www.bcn.cl/leychile/navegar?idNorma=1231937",
+  "estado": "aprobado",
+  "portada": {
+    "tipo": "cifra",
+    "cifra": "$105,8 billones",
+    "titular": "es el presupuesto en pesos del Estado para 2027",
+    "detalle": "Rige desde el 1 de enero de 2027."
+  },
+  "cambios": {
+    "titulo": "¿En qué se gasta más?",
+    "filas": [
+      {
+        "texto": "Transferencias corrientes, como aportes y subsidios",
+        "valor": "$29,3 billones",
+        "destacado": true
+      },
+      {
+        "texto": "Gastos en personal",
+        "valor": "$19,0 billones"
+      },
+      {
+        "texto": "Servicio de la deuda",
+        "valor": "$16,6 billones"
+      },
+      {
+        "texto": "Prestaciones de seguridad social",
+        "valor": "$16,5 billones"
+      }
+    ],
+    "pie": "Son los cuatro gastos más grandes. Un billón es un millón de millones de pesos."
+  },
+  "aplica": {
+    "titulo": "¿Me toca a mí?",
+    "bloques": [
+      {
+        "titulo": "Sí",
+        "texto": "De aquí salen los sueldos públicos, las prestaciones sociales y la inversión del Estado."
+      },
+      {
+        "titulo": "¿De dónde sale?",
+        "texto": "De cada $100, unos $65 vienen de impuestos y unos $20 de endeudamiento."
+      }
+    ],
+    "pie": "Cifras del presupuesto en pesos. Hay además una parte en dólares."
+  },
+  "texto": "El Estado de Chile ya tiene presupuesto para 2027: $105,8 billones en moneda nacional.\n\nLos gastos más grandes son las transferencias corrientes, el personal, el servicio de la deuda y las prestaciones de seguridad social. Cerca de dos tercios de los ingresos vienen de impuestos.\n\nEs la Ley 21.864, publicada en el Diario Oficial el 19 de diciembre de 2026. Rige desde el 1 de enero de 2027.\nTexto oficial: https://www.bcn.cl/leychile/navegar?idNorma=1231937\n\nResumen hecho a partir del texto oficial. No reemplaza la ley ni es asesoría legal.\n\n#Chile #leyes #presupuesto2027"
+}
