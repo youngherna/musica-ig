@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 
 const W = 1080, H = 1350, M = 80;
-const TINTA = '#15171C', AMARILLO = '#FFDD2E', BLANCO = '#FFFFFF', HOJA = '#DDE3EA', GRIS = '#5A616C', VERDE = '#0F4C46';
+const TINTA = '#15171C', AMARILLO = '#FFDD2E', BLANCO = '#FFFFFF', HOJA = '#DDE3EA', GRIS = '#5A616C', VERDE = '#0F4C46', AZUL = '#0B3BA7', ROJO = '#DA2A1C';
 
 const require = createRequire(import.meta.url);
 const registrar = (paquete, archivo, alias) => {
@@ -74,6 +74,19 @@ function flecha(ctx, x2, y, color) {
   ctx.stroke();
 }
 
+/** Foto de perfil de la cuenta: círculo azul con un globo de texto. */
+function marca(ctx, x, y, d, circulo = true) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(d / 1080, d / 1080);
+  if (circulo) { ctx.fillStyle = AZUL; ctx.beginPath(); ctx.arc(540, 540, 540, 0, Math.PI * 2); ctx.fill(); }
+  ctx.fillStyle = BLANCO;
+  ctx.beginPath(); ctx.roundRect(200, 225, 680, 500, 72); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(325, 700); ctx.lineTo(325, 885); ctx.lineTo(525, 700); ctx.fill();
+  [[340, 340, AZUL], [480, 444, ROJO], [260, 548, AZUL]].forEach(([w, ly, c]) => { ctx.fillStyle = c; ctx.fillRect(300, ly, w, 62); });
+  ctx.restore();
+}
+
 const portadas = {
   subrayado({ oficial, destacado, significa }, ley) {
     const { lienzo, ctx } = lamina(HOJA);
@@ -112,14 +125,16 @@ const portadas = {
     ctx.fillStyle = TINTA;
     ctx.fillText('Lo que significa', px, ySig - 28);
     pintar(ctx, sig, px, ySig, TINTA);
-    extremos(ctx, 'Salió ley', '', px, 0, H - 82, TINTA);
+    marca(ctx, px, H - 126, 64);
+    extremos(ctx, 'Salió ley', '', px + 82, 0, H - 82, TINTA);
     flecha(ctx, W - 72, H - 94, TINTA);
     return lienzo;
   },
 
   cifra({ cifra, titular, detalle }, ley) {
     const { lienzo, ctx } = lamina(AMARILLO);
-    extremos(ctx, 'Salió ley', `Ley ${ley.numero}`, M, W - M, 116, TINTA);
+    marca(ctx, M, 67, 74);
+    extremos(ctx, 'Salió ley', `Ley ${ley.numero}`, M + 92, W - M, 116, TINTA);
     const det = medir(ctx, detalle, { ancho: W - 2 * M, alto: 160, max: 42, min: 34, fuente: 'Archivo500', lh: 1.25 });
     const tit = medir(ctx, titular, { ancho: W - 2 * M, alto: 270, max: 84, min: 54, fuente: 'Archivo800', ls: -0.02, lh: 1.02 });
     const yDet = H - 190 - det.alto, yTit = yDet - 34 - tit.alto;
@@ -217,7 +232,7 @@ function aplica({ titulo, bloques, pie }) {
   const alto = (y2 - y1 - 28 * (bloques.length - 1)) / bloques.length;
   bloques.forEach((b, i) => {
     const y = y1 + i * (alto + 28), claro = i % 2 === 0;
-    ctx.fillStyle = claro ? AMARILLO : TINTA;
+    ctx.fillStyle = claro ? AMARILLO : AZUL;
     ctx.beginPath();
     ctx.roundRect(M, y, W - 2 * M, alto, 28);
     ctx.fill();
@@ -233,9 +248,10 @@ function aplica({ titulo, bloques, pie }) {
 }
 
 function fuente(ley) {
-  const { lienzo, ctx } = lamina(TINTA);
+  const { lienzo, ctx } = lamina(AZUL);
   const uno = { ancho: W - 2 * M, alto: 200, min: 30 };
   escribir(ctx, 'Léela tú también', M, 76, BLANCO, { ...uno, max: 120, fuente: 'Archivo800', ls: -0.04, lh: 1 });
+  marca(ctx, M - 46, 168, 250, false);
   escribir(ctx, 'Busca en bcn.cl/leychile', M, 420, AMARILLO, { ...uno, max: 36, fuente: 'Archivo600' });
   escribir(ctx, ley.numero, M - 6, 470, BLANCO, { ...uno, max: 190, fuente: 'Archivo900', ls: -0.05, lh: 0.95 });
   escribir(ctx, 'Publicada en el Diario Oficial', M, 710, AMARILLO, { ...uno, max: 36, fuente: 'Archivo600' });
