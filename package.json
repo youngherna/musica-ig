@@ -1,0 +1,20 @@
+{
+  "name": "musica-ig",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Publica recomendaciones de música en Instagram desde una lista aprobada",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "vista": "node src/vista.js",
+    "conectar": "node src/conectar.js",
+    "verificar": "node --env-file-if-exists=.env src/verificar.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.2",
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
