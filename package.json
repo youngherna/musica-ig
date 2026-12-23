@@ -1,0 +1,21 @@
+{
+  "name": "leyes-ig",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Publica en Instagram las leyes nuevas de Chile, explicadas en simple",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "conectar": "node src/conectar.js",
+    "verificar": "node --env-file-if-exists=.env src/verificar.js",
+    "test": "node --test",
+    "ley": "node src/ley.js vista"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
+    "@napi-rs/canvas": "^1.2.1"
+  }
+}
