@@ -2,6 +2,9 @@
   "numero": "21.858",
   "publicada": "2026-12-18",
   "url": "https://www.bcn.cl/leychile/navegar?idNorma=1231833",
+  "estado": "publicado",
+  "enlace": "https://www.instagram.com/p/DhTSRUniUer/",
+  "idInstagram": "18000603507049481",
   "portada": {
     "tipo": "subrayado",
     "oficial": "Modifica el Código Penal, en materia de internación al territorio nacional de enfermedades animales o plagas vegetales",
@@ -42,13 +45,10 @@
     "pie": "El SAG ahora puede presentar querellas por estos delitos."
   },
   "texto": "Ley 21.858: introducir ilegalmente y a propósito una enfermedad animal o una plaga vegetal a Chile es delito aunque no llegue a propagarse.\n\nTambién fija multas para quienes transporten, almacenen o vendan ciertos productos sin la documentación o autorización que corresponde.\n\nPublicada en el Diario Oficial el 18 de diciembre de 2026.\nTexto oficial: https://www.bcn.cl/leychile/navegar?idNorma=1231833\n\nResumen hecho a partir del texto oficial. No reemplaza la ley ni es asesoría legal.\n\n#Chile #leyes #SAG",
-  "estado": "publicado",
   "imagenes": [
     "publicaciones/ley-21858-1.jpg",
     "publicaciones/ley-21858-2.jpg",
     "publicaciones/ley-21858-3.jpg",
     "publicaciones/ley-21858-4.jpg"
-  ],
-  "idInstagram": "18000603507049481",
-  "enlace": "https://www.instagram.com/p/DhTSRUniUer/"
+  ]
 }
