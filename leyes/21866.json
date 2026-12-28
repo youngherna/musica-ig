@@ -1,0 +1,50 @@
+{
+  "numero": "21.866",
+  "publicada": "2026-12-24",
+  "url": "https://www.bcn.cl/leychile/navegar?idNorma=1232095",
+  "estado": "aprobado",
+  "portada": {
+    "tipo": "subrayado",
+    "oficial": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+    "destacado": "concede otros beneficios que indica, y modifica diversos cuerpos legales",
+    "significa": "Trae un bono familiar, un reajuste público y reglas para las apuestas en línea"
+  },
+  "cambios": {
+    "titulo": "Lo principal de la ley",
+    "filas": [
+      {
+        "texto": "Bono único por cada menor de hasta 16 años, en hogares del 80% más vulnerable",
+        "valor": "$50.000 o $100.000",
+        "destacado": true
+      },
+      {
+        "texto": "Reajuste del sector público: uno desde diciembre de 2026 y otro desde septiembre de 2027",
+        "valor": "2,3% cada uno"
+      },
+      {
+        "texto": "Bono de invierno 2027 para pensionados de 65 años o más que cumplan los requisitos",
+        "valor": "$81.257"
+      },
+      {
+        "texto": "Operar plataformas de apuestas en línea que una ley chilena no autorice",
+        "valor": "prohibido"
+      }
+    ],
+    "pie": "El bono de $100.000 es para casos de cesantía entre junio y octubre de 2026, con requisitos."
+  },
+  "aplica": {
+    "titulo": "¿Me toca a mí?",
+    "bloques": [
+      {
+        "titulo": "Puede ser",
+        "texto": "Si en tu hogar hay menores, recibes una pensión baja o trabajas en el sector público. Cada beneficio tiene requisitos."
+      },
+      {
+        "titulo": "¿Desde cuándo?",
+        "texto": "Apuestas: 24 de diciembre de 2026. Bono de invierno: mayo de 2027. El bono por menores no tiene fecha general de pago en la ley."
+      }
+    ],
+    "pie": "El reajuste no rige para todo el sector público: hay excepciones."
+  },
+  "texto": "La Ley 21.866 es la del reajuste del sector público, pero trae mucho más. Esto es lo principal:\n\n• Bono familiar: $50.000, por una sola vez, por cada menor que tenga hasta 16 años al 1 de diciembre de 2026 y viva en un hogar del 80% más vulnerable. Sube a $100.000 en ciertos casos de cesantía entre junio y octubre de 2026. También cubre a nacidos hasta el 15 de septiembre de 2027, si la madre cumple el requisito. Hay reglas especiales, por ejemplo en casos de discapacidad o cuidado alternativo. Lo paga el Instituto de Previsión Social. La ley no fija una fecha general de pago.\n• Sector público: reajuste de 2,3% desde el 1 de diciembre de 2026 y otro de 2,3% desde el 1 de septiembre de 2027. Hay excepciones.\n• Pensionados: bono de invierno de $81.257 en mayo de 2027, para quienes tengan 65 años o más y cumplan los requisitos.\n• Apuestas en línea: se prohíbe operar plataformas que no estén autorizadas por una ley chilena. Los bancos y medios de pago no pueden procesar pagos hacia ellas. Rige desde el 24 de diciembre de 2026.\n• Publicidad de apuestas en línea: queda prohibida en recintos deportivos públicos y en la ropa e implementos de los deportistas, tres meses después de la publicación.\n\nPublicada en el Diario Oficial el 24 de diciembre de 2026. Tiene 131 artículos y varias partes rigen en fechas distintas.\nTexto oficial: https://www.bcn.cl/leychile/navegar?idNorma=1232095\n\nResumen hecho a partir del texto oficial. No reemplaza la ley ni es asesoría legal.\n\n#Chile #leyes #bonos #sectorpúblico #apuestasenlínea"
+}
