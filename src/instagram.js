@@ -60,13 +60,19 @@ async function esperarListo(contenedor) {
 async function publicarContenedor(cuenta, contenedor) {
   await esperarListo(contenedor);
   let id;
-  try {
-    ({ id } = await llamar(`${cuenta.id}/media_publish`, { creation_id: contenedor }, 'POST'));
-  } catch (error) {
-    // A veces la respuesta falla aunque el post haya salido: se confirma antes de darlo por perdido.
-    const estado = await estadoDe(contenedor).catch(() => 'desconocido');
-    if (estado === 'PUBLISHED') return {};
-    throw new ResultadoIncierto(`${error.message}. Estado: ${estado}`);
+  for (let intento = 0; ; intento++) {
+    try {
+      ({ id } = await llamar(`${cuenta.id}/media_publish`, { creation_id: contenedor }, 'POST'));
+      break;
+    } catch (error) {
+      // A veces la respuesta falla aunque el post haya salido: se confirma antes de darlo por perdido.
+      const estado = await estadoDe(contenedor).catch(() => 'desconocido');
+      if (estado === 'PUBLISHED') return {};
+      // 2207027: Instagram lo rechazó porque aún lo procesa. Es el único caso en que es seguro reintentar.
+      const enProceso = error.message.includes('/2207027)') && ['IN_PROGRESS', 'FINISHED'].includes(estado);
+      if (!enProceso || intento >= 10) throw new ResultadoIncierto(`${error.message}. Estado: ${estado}`);
+      await esperar(PAUSA);
+    }
   }
   const enlace = await llamar(id, { fields: 'permalink' }).then((r) => r.permalink, () => undefined);
   return { id, enlace };
