@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import { laminasCasa } from './ley-casa.js';
+import { laminasCondominio } from './ley-condominio.js';
 
 export const W = 1080, H = 1350, M = 80;
 export const TINTA = '#15171C', AMARILLO = '#FFDD2E', BLANCO = '#FFFFFF', HOJA = '#DDE3EA', GRIS = '#5A616C', VERDE = '#0F4C46', AZUL = '#0B3BA7', ROJO = '#DA2A1C';
@@ -266,7 +267,7 @@ function fuente(ley) {
 export const TIPOS_PORTADA = Object.keys(portadas);
 
 /** Estilos completos: se eligen con el campo "estilo" de la ley. Sin él, se usa el normal. */
-export const ESTILOS = { casa: laminasCasa };
+export const ESTILOS = { casa: laminasCasa, condominio: laminasCondominio };
 const normal = (ley) => [portadas[ley.portada.tipo](ley.portada, ley), cambios(ley.cambios), aplica(ley.aplica), fuente(ley)];
 
 /** Devuelve los 4 JPEG del carrusel, en orden. */
