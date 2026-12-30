@@ -2,9 +2,10 @@
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
+import { laminasCasa } from './ley-casa.js';
 
-const W = 1080, H = 1350, M = 80;
-const TINTA = '#15171C', AMARILLO = '#FFDD2E', BLANCO = '#FFFFFF', HOJA = '#DDE3EA', GRIS = '#5A616C', VERDE = '#0F4C46', AZUL = '#0B3BA7', ROJO = '#DA2A1C';
+export const W = 1080, H = 1350, M = 80;
+export const TINTA = '#15171C', AMARILLO = '#FFDD2E', BLANCO = '#FFFFFF', HOJA = '#DDE3EA', GRIS = '#5A616C', VERDE = '#0F4C46', AZUL = '#0B3BA7', ROJO = '#DA2A1C';
 
 const require = createRequire(import.meta.url);
 const registrar = (paquete, archivo, alias) => {
@@ -14,7 +15,7 @@ const registrar = (paquete, archivo, alias) => {
 for (const p of [500, 600, 700, 800, 900]) registrar('archivo', `archivo-latin-${p}-normal.woff2`, `Archivo${p}`);
 registrar('source-serif-4', 'source-serif-4-latin-400-normal.woff2', 'Serif');
 
-const fijar = (ctx, tam, fuente, ls = 0) => {
+export const fijar = (ctx, tam, fuente, ls = 0) => {
   ctx.font = `${tam}px ${fuente}`;
   ctx.letterSpacing = `${(tam * ls).toFixed(2)}px`;
 };
@@ -30,7 +31,7 @@ function lineasDe(ctx, texto, ancho) {
 }
 
 /** Elige el mayor tamaño que cabe en ancho x alto. */
-function medir(ctx, texto, { ancho, alto, max, min, fuente, ls = 0, lh = 1.2 }) {
+export function medir(ctx, texto, { ancho, alto, max, min, fuente, ls = 0, lh = 1.2 }) {
   for (let tam = max; tam >= min; tam -= 2) {
     fijar(ctx, tam, fuente, ls);
     const lineas = lineasDe(ctx, texto, ancho);
@@ -41,16 +42,16 @@ function medir(ctx, texto, { ancho, alto, max, min, fuente, ls = 0, lh = 1.2 }) 
   throw new Error(`Texto demasiado largo para la imagen, acórtalo: "${texto}"`);
 }
 
-function pintar(ctx, m, x, y, color) {
+export function pintar(ctx, m, x, y, color) {
   fijar(ctx, m.tam, m.fuente, m.ls);
   ctx.fillStyle = color;
   m.lineas.forEach((l, i) => ctx.fillText(l, x, y + m.tam * m.lh * i + m.tam * (m.lh / 2 + 0.35)));
   return y + m.alto;
 }
 
-const escribir = (ctx, texto, x, y, color, op) => pintar(ctx, medir(ctx, texto, op), x, y, color);
+export const escribir = (ctx, texto, x, y, color, op) => pintar(ctx, medir(ctx, texto, op), x, y, color);
 
-function lamina(fondo) {
+export function lamina(fondo) {
   const lienzo = createCanvas(W, H);
   const ctx = lienzo.getContext('2d');
   ctx.fillStyle = fondo;
@@ -58,14 +59,14 @@ function lamina(fondo) {
   return { lienzo, ctx };
 }
 
-function extremos(ctx, izq, der, x1, x2, y, color, tam = 36) {
+export function extremos(ctx, izq, der, x1, x2, y, color, tam = 36) {
   fijar(ctx, tam, 'Archivo700');
   ctx.fillStyle = color;
   ctx.fillText(izq, x1, y);
   if (der) ctx.fillText(der, x2 - ctx.measureText(der).width, y);
 }
 
-function flecha(ctx, x2, y, color) {
+export function flecha(ctx, x2, y, color) {
   ctx.strokeStyle = color;
   ctx.lineWidth = 7;
   ctx.beginPath();
@@ -75,7 +76,7 @@ function flecha(ctx, x2, y, color) {
 }
 
 /** Foto de perfil de la cuenta: círculo amarillo con un globo de texto. */
-function marca(ctx, x, y, d, circulo = true) {
+export function marca(ctx, x, y, d, circulo = true) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(d / 1080, d / 1080);
@@ -264,9 +265,13 @@ function fuente(ley) {
 
 export const TIPOS_PORTADA = Object.keys(portadas);
 
+/** Estilos completos: se eligen con el campo "estilo" de la ley. Sin él, se usa el normal. */
+export const ESTILOS = { casa: laminasCasa };
+const normal = (ley) => [portadas[ley.portada.tipo](ley.portada, ley), cambios(ley.cambios), aplica(ley.aplica), fuente(ley)];
+
 /** Devuelve los 4 JPEG del carrusel, en orden. */
 export const crearLaminas = (ley) =>
-  Promise.all([portadas[ley.portada.tipo](ley.portada, ley), cambios(ley.cambios), aplica(ley.aplica), fuente(ley)]
+  Promise.all((ESTILOS[ley.estilo] ?? normal)(ley)
     .map((l) => l.encode('jpeg', 92)));
 
 /** Descripción de cada lámina para lectores de pantalla. */
@@ -279,8 +284,8 @@ export function describirLaminas(ley) {
     pregunta: () => `${p.pregunta} ${(p.opciones ?? []).join(', ')}`,
   }[p.tipo]();
   return [
-    `Ley ${ley.numero}. ${portada}`,
-    [ley.cambios.titulo, ...ley.cambios.filas.map((f) => [f.texto, f.valor].filter(Boolean).join(': ')), ley.cambios.pie].filter(Boolean).join('. '),
+    `Ley ${ley.numero}. ${ley.estilo ? p.significa : portada}`,
+    [ley.cambios.titulo, ...ley.cambios.filas.map((f) => [f.texto, f.antes && `antes, ${f.antes}; ahora`, f.valor].filter(Boolean).join(': ')), ley.cambios.pie].filter(Boolean).join('. '),
     [ley.aplica.titulo, ...ley.aplica.bloques.map((b) => `${b.titulo}: ${b.texto}`), ley.aplica.pie].filter(Boolean).join('. '),
     `Ley ${ley.numero}, publicada en el Diario Oficial el ${ley.publicada}. Texto completo en bcn.cl/leychile. Resumen hecho a partir del texto oficial. No reemplaza la ley ni es asesoría legal.`,
   ];

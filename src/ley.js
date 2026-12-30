@@ -3,7 +3,7 @@
 import { appendFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { leerConfig } from './config.js';
-import { crearLaminas, describirLaminas, TIPOS_PORTADA } from './ley-imagen.js';
+import { crearLaminas, describirLaminas, ESTILOS, TIPOS_PORTADA } from './ley-imagen.js';
 import { miCuenta, publicarCarrusel, ResultadoIncierto } from './instagram.js';
 
 const CARPETA = process.env.CARPETA_LEYES ?? 'leyes';
@@ -29,6 +29,10 @@ export function validarLey(ley, archivo) {
   if (p.opciones && (!Array.isArray(p.opciones) || p.opciones.length > 3)) e.push('máximo 3 opciones');
   const f = ley.cambios?.filas;
   if (!t(ley.cambios?.titulo) || !Array.isArray(f) || f.length < 2 || f.length > 4 || !f.every((x) => t(x.texto))) e.push('"cambios" necesita titulo y de 2 a 4 filas con texto');
+  if (ley.estilo !== undefined) {
+    if (!Object.hasOwn(ESTILOS, ley.estilo)) e.push(`estilo debe ser: ${Object.keys(ESTILOS).join(', ')}`);
+    else if (p.tipo !== 'subrayado' || f?.length !== 4 || !f.every((x) => t(x.antes) && t(x.valor)) || !t(ley.cambios?.pie) || !t(ley.aplica?.pie)) e.push('el estilo necesita portada "subrayado", 4 filas con antes y valor, y los dos pies');
+  }
   const b = ley.aplica?.bloques;
   if (!t(ley.aplica?.titulo) || !Array.isArray(b) || b.length < 1 || b.length > 3 || !b.every((x) => t(x.titulo) && t(x.texto))) e.push('"aplica" necesita titulo y de 1 a 3 bloques');
   return e;
